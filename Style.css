@@ -1,0 +1,129 @@
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:monospace;
+color:white;
+}
+
+canvas{
+display:block;
+margin:auto;
+background:#0a0a0a;
+image-rendering:pixelated;
+}
+
+#hud{
+position:fixed;
+top:10px;
+left:10px;
+z-index:10;
+}
+
+#vhs{
+pointer-events:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+mix-blend-mode:overlay;
+background:
+repeating-linear-gradient(
+to bottom,
+rgba(255,255,255,.05),
+rgba(255,255,255,.05) 2px,
+transparent 2px,
+transparent 4px
+);
+animation:flicker .12s infinite;
+}
+/* MENU OVERLAY */
+#menu{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+    font-family:monospace;
+    color:#fff;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* TITLE */
+#menu h1{
+    font-size:60px;
+    margin-bottom:50px;
+    color:#ff0000;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+    animation: glitchTitle 1s infinite;
+}
+
+/* BUTTONS */
+#menu button{
+    font-family:monospace;
+    font-size:24px;
+    padding:15px 40px;
+    margin:15px;
+    background:#111;
+    border:2px solid #444;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    text-shadow:0 0 5px #fff;
+}
+
+#menu button:hover{
+    background:#222;
+    transform:scale(1.05);
+    border-color:#ff0000;
+    color:#ff0000;
+}
+
+/* GLITCH TITLE ANIMATION */
+@keyframes glitchTitle{
+    0%{text-shadow: 2px 0 red, -2px 0 cyan;}
+    20%{text-shadow: -2px 0 red, 2px 0 cyan;}
+    40%{text-shadow: 2px 0 red, -2px 0 cyan;}
+    60%{text-shadow: -2px 0 red, 2px 0 cyan;}
+    80%{text-shadow: 2px 0 red, -2px 0 cyan;}
+    100%{text-shadow: -2px 0 red, 2px 0 cyan;}
+}
+
+/* VHS STATIC */
+#menu::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.05),
+        rgba(255,255,255,.05) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+    animation:flicker .12s infinite;
+}
+
+@keyframes flicker{
+    0%{opacity:.7}
+    50%{opacity:.9}
+    100%{opacity:.7}
+}
+@keyframes flicker{
+0%{opacity:.8}
+50%{opacity:.95}
+100%{opacity:.8}
+}
